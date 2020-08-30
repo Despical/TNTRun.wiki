@@ -35,7 +35,7 @@
  
 ### Basic Permissions
 Basic premissions are default permissions for games. Default permissions can be found<br> in **config.yml**
-```
+```yaml
 Basic-Permissions:
   Join-Permission: "tntrun.join.<arena>"
   Full-Games-Permission: "tntrun.fullgames"
