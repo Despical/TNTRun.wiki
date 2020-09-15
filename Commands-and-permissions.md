@@ -43,3 +43,14 @@ Basic-Permissions:
 ```
 
 ### Double Jump Permissions
+These permissions determine the amount of double jump for players who have these permissions.
+Users can add custom double jump permissions by adding new permission to list in [config.yml](https://github.com/Despical/TNTRun/wiki/Plugin-Files-Explanation#configyml)
+Amount of jumps must be after the last dot in permission like ```tntrun.jumps.3```. ```tntrun.jumps.3```
+is name of the permission and ```3``` is the amount of double jumps. Also permission names must be start with ```tntrun```
+and must contain ```.amountHere```
+```yaml
+Double-Jumps:
+  - tntrun.doublejumps.1
+  - tntrun.doublejumps.3
+  - tntrun.doublejumps.5
+```
