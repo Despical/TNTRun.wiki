@@ -15,7 +15,7 @@
 ![Imgur](https://i.imgur.com/euE1SG5.png)
 
 #### Supported versions of TNT Run
-Supported versions are currently 1.12-1.16.2. If your plugin doesn't startup and<br>you don't have this version you're receiving this message:
+Supported versions are currently 1.12-1.16.3. If your plugin doesn't startup and<br>you don't have this version you're receiving this message:
 ```php
 _   _           _                                                    _                _
  | \ | |   ___   | |_     ___   _   _   _ __    _ __     ___    _ __  | |_    ___    __| |
