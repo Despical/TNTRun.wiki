@@ -2,6 +2,7 @@
   * [Home](https://github.com/Despical/TNTRun/wiki)
   * [Commands and permissions](https://github.com/Despical/TNTRun/wiki/Commands-and-permissions)
   * [Plugin Addons](https://github.com/Despical/TNTRun/wiki/Plugin-Addons)
+  * [Free Maps](https://github.com/Despical/TNTRun/wiki/Free-Maps)
   * [PAPI Placeholders](https://github.com/Despical/TNTRun/wiki/PAPI-Placeholders)
 # Support
   * [FAQ](https://github.com/Despical/TNTRun/wiki/Frequently-Asked-Questions)
