@@ -3,6 +3,7 @@
 - [Player Commands](#-player-commands)
 - [Admin Commands & Permissions](#-admin-commands)
 - [Basic Permissions](#basic-permissions)
+- [Double Jump Permissions](#double-jump-permissions)
 
 ### Commands and permissions
 
@@ -40,3 +41,5 @@ Basic-Permissions:
   Join-Permission: "tntrun.join.<arena>"
   Full-Games-Permission: "tntrun.fullgames"
 ```
+
+### Double Jump Permissions
