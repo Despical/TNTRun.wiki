@@ -9,4 +9,4 @@
   * [Plugin files explained](https://github.com/Despical/TNTRun/wiki/Plugin-Files-Explanation)
 # Development space
   * [Developer API](https://github.com/Despical/TNTRun/wiki/Developers-API)
-  * [Java Docs](https://javadoc.jitpack.io/com/github/Despical/TNTRun/pre-1.0.1/javadoc/)
+  * [Java Docs](https://javadoc.jitpack.io/com/github/Despical/TNTRun/latest/javadoc/)
