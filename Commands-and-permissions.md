@@ -2,12 +2,11 @@
 
 - [Player Commands](#-player-commands)
 - [Admin Commands & Permissions](#-admin-commands)
-- [Basic Permissions](#basic-permissions)
 - [Double Jump Permissions](#double-jump-permissions)
 
 ### Commands and permissions
 
-```c#
+```
 [required argument] (optional argument)
 ```
 
@@ -23,24 +22,16 @@
 
 #### 🔴 Admin commands
 
-![Imgur](https://i.imgur.com/1EEeY8Y.png)
 | Command | Permissions | Description | Valid<br>executors |
 | :-----: | :---------: | :---------: | :----------------: |
 | None | tntun.updatenotify | Notifies about<br> plugin update<br> on the join | Player |
 | None | **tntrun.admin.sign.create**<br>(creating signs by hand)<br>**tntrun.admin.sign.break**<br>(destroying signs) | You can create or<br>break signs with<br>those permissions | Player |
 | /tntrun create [ID] | tntrun.admin.create | Creates new<br> arena with<br> specified name | Player |
+| /tntrun delete [arena] | tntrun.admin.delete | Deletes specified<br> arena | Player/Console |
 | /tntrun edit [arena] | tntrun.admin.edit | Opens setup<br>editor for the<br>existing arena | Player |
 | /tntrun list | tntrun.admin.list | Prints list of<br> available arenas | Player/Console |
-| /tntrun reload | tntrun.admin | Reloads all game<br> instances they<br> will be stopped.<br>Usage highly discouraged! | Player/Console |
-| /tntrun delete [arena] | tntrun.admin.delete | Deletes specified<br> arena | Player/Console |
- 
-### Basic Permissions
-Basic premissions are default permissions for games. Default permissions can be found<br> in **config.yml**
-```yaml
-Basic-Permissions:
-  Join-Permission: "tntrun.join.<arena>"
-  Full-Games-Permission: "tntrun.fullgames"
-```
+| /tntrun forcestart | tntrun.admin.forcestart | Forces arena to<br> start if there are<br> enough players. | Player |
+| /tntrun stop | tntrun.admin.stop | Stops the arena<br> you're in | Player |
 
 ### Double Jump Permissions
 These permissions determine the amount of double jump for players who have these permissions.
@@ -50,7 +41,12 @@ is name of the permission and ```3``` is the amount of double jumps. Also permis
 and must contain ```.amountHere```
 ```yaml
 Double-Jumps:
-  - tntrun.doublejumps.1
-  - tntrun.doublejumps.3
-  - tntrun.doublejumps.5
+  # Default amount of double jumps for each of in-game players that doesn't have double jump permission.
+  Default: 5
+  # The duration between using double jumps as seconds.
+  Delay: 4
+  Permissions:
+    - tntrun.doublejumps.1
+    - tntrun.doublejumps.3
+    - tntrun.doublejumps.5
 ```
