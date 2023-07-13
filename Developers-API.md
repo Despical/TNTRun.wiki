@@ -1,147 +1,48 @@
 ## Table of contents
-- [Maven Repository](#maven-repository)
-- [API Events](#events)
+- [TNT Run API](#tnt-run-api)
 - [Stats Storage](#stats-storage)
-- [Manipulating player join/leave attempts](#manipulating-player-joinleave-attempts)
 
-# Maven Repository
-Maven repository usually contains latest releases, if not, please check in few days if<br> release is there.
+### TNT Run API
+The project isn't in the Central Repository yet, so specifying a repository is needed.<br>
 
-##### How to accsess repo:
-1. Add repository
+<details>
+<summary>Maven dependency</summary>
+
 ```xml
-    <repositories>
-        <repository>
-            <id>jitpack.io</id>
-            <url>https://jitpack.io</url>
-        </repository>
-    </repositories>
+<repository>
+    <id>jitpack.io</id>
+    <url>https://jitpack.io</url>
+</repository>
 ```
-2. Add the dependency
 ```xml
-    <dependencies>
-        <dependency>
-            <groupId>com.github.Despical</groupId>
-            <artifactId>TNTRun</artifactId>
-            <version>1.0.7</version>
-            <scope>provided</scope>
-        </dependency>
-    </dependencies>
+<dependency>
+    <groupId>com.github.Despical</groupId>
+    <artifactId>TNTRun</artifactId>
+    <version>2.3.4</version>
+    <scope>compile</scope>
+</dependency>
 ```
 
-# Events 
-```c#
-Event name [since] [extra attributes]
+</details>
+
+<details>
+<summary>Gradle dependency</summary>
+
 ```
-- [TRGameJoinAttemptEvent](#trgamejoinevent-cancellable) [1.0.0] [Cancellable]
-- [TRGameLeaveAttemptEvent](#trgameleaveattemptevent) [1.0.0]  
-- [TRGameStartEvent](#trgamestartevent) [1.0.0]
-- [TRGameStopEvent](#trgamestopevent) [1.0.0]
-- [TRGameStateChangeEvent](#trgamestatechangeevent) [1.0.0]
-- [TRPlayerStatisticChangeEvent](#trplayerstatisticchangeevent) [1.0.0]
-
-## TRGameJoinEvent (Cancellable)
-The event is called when a player is trying to join an arena.
-
-#### Example:
-```java
-  @EventHandler
-  public void onGameJoin(TRGameJoinAttemptEvent event) {
-    event.getPlayer().sendMessage("You have joined " + event.getArena().getId());
-    event.setCancelled(true);
-    event.getPlayer().sendMessage("Or maybe not? :D");
-  }
+repositories {
+    maven { url 'https://jitpack.io' }
+}
 ```
-**event#getPlayer()** - returns player involved in this event
-
-**event#getArena()** - returns arena player is playing (player is always in arena when this event is called)
-
-## TRGameStartEvent
-The event is called when the arena starts.
-
-#### Example:
-```java
-  @EventHandler
-  public void onGameStart(TRGameStartEvent event){
-    for(Player p : event.getArena().getPlayers()){
-      p.sendMessage("Game has started!");
-    }
-  }
 ```
-**event#getArena()** - returns event arena
-
-## TRGameLeaveAttemptEvent
-The event is called when a player is trying to leave an arena.
-
-#### Example:
-```java
-  @EventHandler
-  public void onGameQuit(TRGameLeaveAttemptEvent event){
-    event.getPlayer().sendMessage("You have quitted" + e.getArena().getId());
-  }
+dependencies {
+    compileOnly group: "com.github.Despical", name: "TNTRun", version: "2.3.4";
+}
 ```
-**event#getPlayer()** - returns player involved in this event
+</details>
 
-**event#getArena()** - returns existing arena what player is attempting to leave
 
-## TRGameStopEvent
-The event is called when a game has ended.
-
-#### Example:
-```java
-  @EventHandler
-  public void onGameStop(TRGameStopEvent event){
-    for(Player p : event.getArena().getPlayers()){
-      p.sendMessage("Cool game? Maybe play again?");
-    }
-  }
-```
-**event#getArena()** - returns existing arena that is stopped
-
-## TRGameStateChangeEvent
-The event is called when a game arena state has changed.
-
-#### Example:
-```java
-  @EventHandler
-  public void onGameStateChange(TRGameStateChangeEvent event){
-    ArenaState previous = event.getArena().getArenaState();
-    ArenaState current = event.getArenaState();
-    for(Player p : event.getArena().getPlayers()){
-      p.sendMessage("Game state changed from " + previous.getFormattedName() + " to " + current.getFormattedName());
-    }
-  }
-```
-
-## TRPlayerStatisticChangeEvent
-The event is called when the player receives a new statistic.
-
-#### Example:
-```java
-    @EventHandler
-    public void onStatChange(TRPlayerStatisticChangeEvent event){
-        StatisticType stat = e.getStatisticType();
-        int statNumber = e.getNumber();
-        e.getPlayer().sendMessage("Your statistic " + stat.getName() + " has changed to " + statNumber);
-    }
-```
-**event#getPlayer()** - returns player involved in this event
-
-**event#getArena()** - returns arena player is playing (player is always in arena when this event is called)
-
-**event#getStatisticType()** - returns statistic of StatsStorage.StatisticType enum
-
-**event#getNumber()** - returns current value of statistic
-
-# Stats Storage
-
-## Table of contents
-- [Retrieving online players stats](#retrieving-online-players-stats)
-- [Requesting sorted statistics of all players](#requesting-sorted-statistics-of-all-players)
-- [Statistic types](#available-statistic-types)
-
-#### Retrieving online players stats
-You can easily get online players stats using TNT Run API - Stats Storage class.
+### Retrieving Players Statistics
+You can easily get online players stats using StatsStorage class.
 
 #### Example:
 ```java
@@ -151,7 +52,7 @@ You can easily get online players stats using TNT Run API - Stats Storage class.
 ```
 Very easy, right?
 
-#### Requesting sorted statistics of all players
+### Requesting Sorted Statistics of All Players
 To access sorted statistics HashMap with players you must call it from StatsStorage<br> class.
 
 #### Example:
@@ -159,14 +60,14 @@ To access sorted statistics HashMap with players you must call it from StatsStor
     public void printBestStats(StatsStorage.StatisticType statistic){
         Map<UUID, Integer> statsMap = StatsStorage.getStats(statistic);
         UUID[] uuidsArray = (UUID[]) StatsStorage.getStats(statistic).keySet().toArray();
+
         for (int i = 0; i < 10; i++){
             Bukkit.broadcastMessage("#" + i + " UUID: " + uuidsArray[i] + ", stats: " + statsMap.get(uuidsArray[i]));
         }
     }
 ```
-![Imgur](https://i.imgur.com/aR8BUxJ.png)
 
-#### Available statistic types
+### Available statistic types
 
 | Statistic name (enum) | Statistic identifier<br>(string) (for<br>advanced things) | Persistent | Description |
 | :-------------------: | :-------------------------------------------------------: | :--------: | :---------: |
@@ -178,30 +79,3 @@ To access sorted statistics HashMap with players you must call it from StatsStor
 | LOCAL_SURVIVE| local_survive | false | In-game current<br>survive time |
 | LOCAL_COINS | local_coins | false | In-Game current<br>coins amount |
 | LOCAL_DOUBLE_JUMPS | local_double_jumps | false | In-Game current<br>double jump amount |
-
-## Manipulating player join/leave <br>attempts
-### Join attempt
-To force player to join specified arena you can use our **ArenaManager** class.
-```java
-  public void sendPlayerToArena(String arena, Player player){
-    ArenaManager.joinAttempt(player, ArenaRegistry.getArena(arena));
-  }
-
-// or
-
-  public void sendPlayerToArena(Arena arena, Player player){
-    ArenaManager.joinAttempt(player, arena);
-  }
-```
-![Imgur](https://i.imgur.com/BNzUUA0.png)
-<br>After that you can check for **#isCancelled()** if join attempt was cancelled or <br>not.
-
-### Leave attempt
-You can also use **ArenaManager** class to force player to quit arena.
-```java
-  public void forcePlayerQuit(Player player){
-    Arena arena = ArenaRegistry.getArena(player);
-    ArenaManager.leaveAttempt(player, arena);
-  }
-```
-![Imgur](https://i.imgur.com/BNzUUA0.png)
