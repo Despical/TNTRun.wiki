@@ -1,6 +1,8 @@
 ## Table of contents
 - [TNT Run API](#tnt-run-api)
-- [Stats Storage](#stats-storage)
+- [Retrieving Players Statistics](#retrieving-players-statistics)
+- [Sorted Statistics of All Time](#requesting-sorted-statistics-of-all-players)
+- [Available Statistic Types](#available-statistic-types)
 
 ### TNT Run API
 The project isn't in the Central Repository yet, so specifying a repository is needed.<br>
@@ -50,14 +52,13 @@ You can easily get online players stats using StatsStorage class.
         return StatsStorage.getUserStats(p, StatsStorage.StatisticType.WINS);
     }
 ```
-Very easy, right?
 
 ### Requesting Sorted Statistics of All Players
-To access sorted statistics HashMap with players you must call it from StatsStorage<br> class.
+To access sorted statistics HashMap with players you must call it from StatsStorage class.
 
 #### Example:
 ```java
-    public void printBestStats(StatsStorage.StatisticType statistic){
+    public void printStats(StatsStorage.StatisticType statistic){
         Map<UUID, Integer> statsMap = StatsStorage.getStats(statistic);
         UUID[] uuidsArray = (UUID[]) StatsStorage.getStats(statistic).keySet().toArray();
 
@@ -67,7 +68,7 @@ To access sorted statistics HashMap with players you must call it from StatsStor
     }
 ```
 
-### Available statistic types
+### Available Statistic Types
 
 | Statistic name (enum) | Statistic identifier<br>(string) (for<br>advanced things) | Persistent | Description |
 | :-------------------: | :-------------------------------------------------------: | :--------: | :---------: |
