@@ -3,7 +3,7 @@
 - [List of Placeholders](#list-of-placeholderapis-placeholders)
 
 # List of PlaceholderAPI's placeholders
-The server must have [PlaceholderAPI plugin](https://www.spigotmc.org/resources/placeholderapi.6245/) to access these placeholders.<br>
+The server must have [PlaceholderAPI plugin](https://www.spigotmc.org/resources/placeholderapi.6245/) to access these placeholders.<br><br>
 
 | Placeholder | Description |
 | :---------- | :---------- |
