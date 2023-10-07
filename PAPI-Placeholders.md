@@ -9,6 +9,10 @@ The server must have [PlaceholderAPI plugin](https://www.spigotmc.org/resources/
 | :---------- | :---------- |
 | %tntrun_wins% | Shows your total wins count |
 | %tntrun_loses% | Shows your total loses count |
+| %tntrun_local_coins% | Local coins of player |
+| %tntrun_local_survive% | Local survive time of player |
+| %tntrun_local_double_jumps% | Local double jump amount of player |
+| %tntrun_loses% | Shows your total loses count |
 | %tntrun_games_played% | Shows your played games count |
 | %tntrun_longest_survive% | Shows your longest survive time |
 | %tntrun_coins% | Shows your total coins amount |
