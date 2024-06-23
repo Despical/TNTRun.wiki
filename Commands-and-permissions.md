@@ -19,7 +19,7 @@
 | /tntrun stats<br>(player) | None | Shows your stats |
 | /tntrun leave | None | Quits current game. You can<br>disable game quit in config.yml |
 | /tntrun top<br>[statistic] | None | Shows TOP 10 players<br>of specified statistic |
-
+<br>
 #### 🔴 Admin Commands
 
 | Command | Permissions | Description | Valid<br>executors |
@@ -33,6 +33,7 @@
 | /tntrun forcestart | tntrun.admin.forcestart | Forces arena to<br> start if there are<br> enough players. | Player |
 | /tntrun stop | tntrun.admin.stop | Stops the arena<br> you're in | Player |
 | /tntrun help | tntrun.admin.help | Shows all the<br> executable commands and<br> their description| Player/Console |
+| /tntrun reload | tntrun.admin.reload | Reloads configuration files | Player |
 
 ### Double Jump Permissions
 These permissions set the amount of double jump for players whose have enough permission.<br><br>
