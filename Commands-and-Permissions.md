@@ -20,6 +20,7 @@
 | /tntrun leave | None | Quits current game. You can<br>disable game quit in config.yml |
 | /tntrun top<br>[statistic] | None | Shows TOP 10 players<br>of specified statistic |
 <br>
+
 #### 🔴 Admin Commands
 
 | Command | Permissions | Description | Valid<br>executors |
