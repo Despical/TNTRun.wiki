@@ -35,6 +35,7 @@
 | /tntrun stop | tntrun.admin.stop | Stops the arena<br> you're in | Player |
 | /tntrun help | tntrun.admin.help | Shows all the<br> executable commands and<br> their description| Player/Console |
 | /tntrun reload | tntrun.admin.reload | Reloads configuration files | Player |
+<br>
 
 ### Double Jump Permissions
 These permissions set the amount of double jump for players whose have enough permission.<br><br>
