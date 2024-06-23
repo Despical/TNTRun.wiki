@@ -12,7 +12,7 @@ TNT Run plugin **SHOULD BE RUN** on a separate world when using it on multi-mode
 - **Might not be compatible with other minigames (game behavior may broke)**
 
 ### Supported Versions of TNT Run
-Supported versions are currently 1.9 - 1.20.1
+Supported versions are currently 1.9 - 1.21.
 
 ### Players Can't Join Through Signs
 This issue is **caused by spawn protection** feature in vanilla Minecraft.<br><br>
